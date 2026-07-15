@@ -27,6 +27,39 @@ class LivrosController {
       livroAtualizado: livro,
     });
   }
+
+  async adicionarLivro(req, res) {
+    try {
+      const dados = req.body;
+      const livro = await new LivrosModel().adicionarLivro(dados);
+  
+      return res.status(201).json({
+        mensagem: "Livro cadastrado!",
+        livroNovo: livro
+      });
+
+    } catch (erro) {
+      return res.status(500).json({ 
+        mensagem: "Erro ao cadastrar livro.",
+      });
+    }
+  }
+  
+  async deletarLivroPeloId(req, res) {
+    try{
+      const id = req.params.id;
+    
+      const livro = await new LivrosModel().deletarLivroPeloId(id);
+
+      return res.status(200).json({
+        mensagem: "Livro deletado!",
+      });
+    } catch (erro) {
+      return res.status(500).json({ 
+        mensagem: "Erro ao deletar livro.",
+      });
+    }
+  }
 }
 
 module.exports = {
